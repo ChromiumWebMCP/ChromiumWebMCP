@@ -38,7 +38,6 @@
       "url": {
         "title": "URL",
         "type": "string",
-        "format": "uri",
         "description": "The target URL",
         "editor": "textfield"
       }
