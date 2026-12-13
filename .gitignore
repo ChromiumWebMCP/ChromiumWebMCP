@@ -14,3 +14,4 @@ __pycache__/
 
 # sandbox scratch
 unsloth-tmp/
+.token
