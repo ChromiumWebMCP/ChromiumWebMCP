@@ -38,31 +38,12 @@
       "url": {
         "title": "URL",
         "type": "string",
-        "description": "The target URL",
-        "editor": "textfield"
+        "description": "The target URL"
       }
     },
     "required": [
       "action",
       "url"
-    ]
-  },
-  "output": {
-    "title": "Chromium Web MCP Output",
-    "type": "object",
-    "schemaVersion": 1,
-    "properties": {
-      "status": {
-        "title": "Status",
-        "type": "string"
-      },
-      "result": {
-        "title": "Result",
-        "type": "object"
-      }
-    },
-    "required": [
-      "status"
     ]
   }
 }
