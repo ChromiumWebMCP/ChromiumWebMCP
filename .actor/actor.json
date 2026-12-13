@@ -25,7 +25,7 @@
         "title": "Action",
         "type": "string",
         "description": "The action to perform",
-        "editor": "dropdown",
+        "editor": "select",
         "enum": [
           "navigate",
           "click",
