@@ -38,7 +38,8 @@
       "url": {
         "title": "URL",
         "type": "string",
-        "description": "The target URL"
+        "description": "The target URL",
+        "editor": "textfield"
       }
     },
     "required": [
