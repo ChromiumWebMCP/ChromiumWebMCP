@@ -47,19 +47,5 @@
       "action",
       "url"
     ]
-  },
-  "output": {
-    "title": "Chromium Web MCP Output",
-    "type": "object",
-    "schemaVersion": 1,
-    "properties": {
-      "status": {
-        "title": "Status",
-        "type": "string"
-      }
-    },
-    "required": [
-      "status"
-    ]
   }
 }
