@@ -11,3 +11,6 @@ config/
 __pycache__/
 *.pyc
 .venv/
+
+# sandbox scratch
+unsloth-tmp/
