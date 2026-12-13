@@ -5,11 +5,13 @@
   "properties": {
     "status": {
       "title": "Status",
-      "type": "string"
+      "type": "string",
+      "template": "textfield"
     },
     "result": {
       "title": "Result",
-      "type": "object"
+      "type": "object",
+      "template": "code"
     }
   },
   "required": [
