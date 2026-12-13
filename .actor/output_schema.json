@@ -10,7 +10,7 @@
     },
     "result": {
       "title": "Result",
-      "type": "object",
+      "type": "string",
       "template": "code"
     }
   },
