@@ -1,0 +1,106 @@
+{
+    "actorSpecification": 1,
+    "name": "chromium-web-mcp",
+    "title": "Chromium Web MCP - Real Browser for AI Agents",
+    "description": "A real Chromium browser for AI agents over MCP. 37 tools: navigate, click, screenshot, console, network, performance. Human handoff for CAPTCHAs, logins and 2FA.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "usesStandbyMode": true,
+    "webServerMcpPath": "/mcp",
+    "dockerfile": "../Dockerfile",
+    "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
+    "meta": {
+        "templateId": "custom-server-actor"
+    },
+    "input": {
+        "title": "Chromium Web MCP Input",
+        "type": "object",
+        "schemaVersion": 1,
+        "properties": {
+            "action": {
+                "title": "Action",
+                "type": "string",
+                "description": "The action to perform (navigate, click, screenshot, etc.)",
+                "editor": "dropdown",
+                "enum": ["navigate", "click", "screenshot", "type", "scroll", "wait"]
+            },
+            "url": {
+                "title": "URL",
+                "type": "string",
+                "format": "uri",
+                "description": "The target URL for navigation or interaction",
+                "editor": "textfield"
+            },
+            "selector": {
+                "title": "CSS Selector",
+                "type": "string",
+                "description": "CSS selector for element interaction (click, type)",
+                "editor": "textfield",
+                "default": ""
+            },
+            "text": {
+                "title": "Text",
+                "type": "string",
+                "description": "Text to type into input fields",
+                "editor": "textfield",
+                "default": ""
+            },
+            "waitSeconds": {
+                "title": "Wait Seconds",
+                "type": "integer",
+                "description": "Seconds to wait after action",
+                "editor": "number",
+                "minimum": 0,
+                "maximum": 60,
+                "default": 2
+            },
+            "fullPage": {
+                "title": "Full Page Screenshot",
+                "type": "boolean",
+                "description": "Whether to capture full page or just viewport",
+                "editor": "checkbox",
+                "default": false
+            }
+        },
+        "required": ["action", "url"]
+    },
+    "output": {
+        "title": "Chromium Web MCP Output",
+        "type": "object",
+        "schemaVersion": 1,
+        "properties": {
+            "status": {
+                "title": "Status",
+                "type": "string",
+                "description": "Execution status (success, error, cancelled)",
+                "editor": "textfield"
+            },
+            "result": {
+                "title": "Result",
+                "type": "object",
+                "description": "The result of the action performed",
+                "editor": "code"
+            },
+            "screenshot": {
+                "title": "Screenshot",
+                "type": "string",
+                "format": "uri",
+                "description": "Base64-encoded screenshot URL or path",
+                "editor": "textfield"
+            },
+            "consoleOutput": {
+                "title": "Console Output",
+                "type": "string",
+                "description": "Captured console logs during execution",
+                "editor": "textfield"
+            },
+            "pageTitle": {
+                "title": "Page Title",
+                "type": "string",
+                "description": "Title of the visited page",
+                "editor": "textfield"
+            }
+        },
+        "required": ["status"]
+    }
+}
