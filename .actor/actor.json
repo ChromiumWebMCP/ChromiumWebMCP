@@ -1,95 +1,65 @@
 {
-    "actorSpecification": 1,
-    "name": "chromium-web-mcp",
-    "title": "Chromium Web MCP - Real Browser for AI Agents",
-    "description": "A real Chromium browser for AI agents over MCP. 37 tools: navigate, click, screenshot, console, network, performance. Human handoff for CAPTCHAs, logins and 2FA.",
-    "version": "0.1",
-    "buildTag": "latest",
-    "usesStandbyMode": true,
-    "webServerMcpPath": "/mcp",
-    "dockerfile": "../Dockerfile",
-    "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
-    "meta": {
-        "templateId": "custom-server-actor"
+  "actorSpecification": 1,
+  "name": "chromium-web-mcp",
+  "title": "Chromium Web MCP - Real Browser for AI Agents",
+  "description": "A real Chromium browser for AI agents over MCP. 37 tools: navigate, click, screenshot, console, network, performance. Human handoff for CAPTCHAs, logins and 2FA.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "AI",
+    "DEVELOPER_TOOLS",
+    "AUTOMATION"
+  ],
+  "meta": {
+    "templateId": "custom-server-actor"
+  },
+  "input": {
+    "title": "Chromium Web MCP Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+      "action": {
+        "title": "Action",
+        "type": "string",
+        "description": "The action to perform",
+        "editor": "dropdown",
+        "enum": [
+          "navigate",
+          "click",
+          "screenshot",
+          "type",
+          "scroll",
+          "wait"
+        ]
+      },
+      "url": {
+        "title": "URL",
+        "type": "string",
+        "format": "uri",
+        "description": "The target URL",
+        "editor": "textfield"
+      }
     },
-    "input": {
-        "title": "Chromium Web MCP Input",
-        "type": "object",
-        "schemaVersion": 1,
-        "properties": {
-            "action": {
-                "title": "Action",
-                "type": "string",
-                "description": "The action to perform",
-                "editor": "dropdown",
-                "enum": ["navigate", "click", "screenshot", "type", "scroll", "wait"]
-            },
-            "url": {
-                "title": "URL",
-                "type": "string",
-                "format": "uri",
-                "description": "The target URL",
-                "editor": "textfield"
-            },
-            "selector": {
-                "title": "CSS Selector",
-                "type": "string",
-                "description": "CSS selector for element interaction",
-                "editor": "textfield",
-                "default": ""
-            },
-            "text": {
-                "title": "Text",
-                "type": "string",
-                "description": "Text to type",
-                "editor": "textfield",
-                "default": ""
-            },
-            "waitSeconds": {
-                "title": "Wait Seconds",
-                "type": "integer",
-                "description": "Seconds to wait",
-                "editor": "number",
-                "minimum": 0,
-                "maximum": 60,
-                "default": 2
-            },
-            "fullPage": {
-                "title": "Full Page Screenshot",
-                "type": "boolean",
-                "description": "Full page screenshot",
-                "editor": "checkbox",
-                "default": false
-            }
-        },
-        "required": ["action", "url"]
+    "required": [
+      "action",
+      "url"
+    ]
+  },
+  "output": {
+    "title": "Chromium Web MCP Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+      "status": {
+        "title": "Status",
+        "type": "string"
+      }
     },
-    "output": {
-        "title": "Chromium Web MCP Output",
-        "type": "object",
-        "schemaVersion": 1,
-        "properties": {
-            "status": {
-                "title": "Status",
-                "type": "string"
-            },
-            "result": {
-                "title": "Result",
-                "type": "object"
-            },
-            "screenshot": {
-                "title": "Screenshot",
-                "type": "string"
-            },
-            "consoleOutput": {
-                "title": "Console Output",
-                "type": "string"
-            },
-            "pageTitle": {
-                "title": "Page Title",
-                "type": "string"
-            }
-        },
-        "required": ["status"]
-    }
+    "required": [
+      "status"
+    ]
+  }
 }
