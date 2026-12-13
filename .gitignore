@@ -1,0 +1,13 @@
+# build artefacts
+*.log
+shot*.png
+viewer.html
+
+# local runtime state
+config/
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,67 @@
+# ChromiumWebMCP
+#
+# The browser needs ~1.5 GB to be usable (see bench/RESULTS.md). The limit below
+# is 2 GB, which leaves headroom for video. Do not drop it to 512m: the browser
+# will not OOM-kill, it will thrash into permanent reclaim while still reporting
+# healthy.
+
+services:
+  chromium-web-mcp:
+    image: ${CWMCP_IMAGE:-chromiumwebmcp/chromium-web-mcp:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chromium-web-mcp
+    restart: unless-stopped
+
+    # Chromium needs a large /dev/shm or it crashes on modern sites.
+    shm_size: "1gb"
+
+    ports:
+      # MCP over streamable HTTP + handoff proxy
+      - "${CWMCP_PORT:-8080}:8080"
+      # Selkies desktop stream (the human handoff target)
+      - "${CWMCP_SELKIES_PORT:-3001}:3001"
+
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Etc/UTC}
+
+      # Our server
+      CWMCP_PORT: "8080"
+      CWMCP_GATEWAY_PORT: "8090"
+      CWMCP_CDP_URL: "http://127.0.0.1:9222"
+      CWMCP_SELKIES_SCHEME: "https"
+      CWMCP_SELKIES_HOST: "127.0.0.1"
+      CWMCP_SELKIES_PORT: "3001"
+
+      # Public URL used to build handoff links. Set this to the address a human
+      # will actually open, e.g. https://browser.example.com
+      CWMCP_PUBLIC_URL: ${CWMCP_PUBLIC_URL:-}
+
+      # Optional pay-per-event charging (Apify-style). Off by default.
+      CWMCP_CHARGING: ${CWMCP_CHARGING:-false}
+
+      # Selkies: no auth by default. Set CUSTOM_USER and PASSWORD to enable
+      # HTTP basic auth on the stream. Anyone who reaches the GUI gets a
+      # terminal with passwordless sudo, so do not expose this to the internet
+      # without a reverse proxy in front.
+      CUSTOM_USER: ${CUSTOM_USER:-}
+      PASSWORD: ${PASSWORD:-}
+
+    volumes:
+      # Persistent browser profile, downloads and settings.
+      - ./config:/config
+
+    deploy:
+      resources:
+        limits:
+          memory: ${CWMCP_MEMORY_LIMIT:-2g}
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s

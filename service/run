@@ -1,0 +1,61 @@
+#!/usr/bin/with-contenv bash
+# s6-overlay custom service for ChromiumWebMCP.
+#
+# The base image's /init brings up Xwayland, Chromium and Selkies, then runs
+# everything in /custom-services.d/. We wait for Chromium's CDP port, start
+# chrome-devtools-mcp behind supergateway, then start our own server.
+#
+# Note: s6 restarts this script if it exits. We exec the server at the end so
+# s6 tracks the real pid, and we guard the gateway so a restart does not hit
+# EADDRINUSE on the previous gateway.
+
+exec 2>&1
+
+echo "[cwmcp] service starting"
+
+# --- wait for Chromium's debugging port ---------------------------------
+# Chrome binds 127.0.0.1:9222 and ignores --remote-debugging-address, so
+# everything that needs CDP lives in this container.
+CDP_READY=0
+for i in $(seq 1 90); do
+    if curl -sf --max-time 2 http://127.0.0.1:9222/json/version >/dev/null 2>&1; then
+        echo "[cwmcp] cdp ready after ${i}s"
+        CDP_READY=1
+        break
+    fi
+    sleep 1
+done
+
+if [ "$CDP_READY" -ne 1 ]; then
+    echo "[cwmcp] WARNING: cdp never came up; starting anyway so /healthz reports it"
+fi
+
+# --- chrome-devtools-mcp over streamable HTTP ---------------------------
+# supergateway converts the stdio server to streamable HTTP on our gateway port.
+# --browserUrl attaches to the Chromium that Selkies already started, so the
+# agent and the human share one browser.
+GATEWAY_PORT="${CWMCP_GATEWAY_PORT:-8090}"
+
+if curl -sf --max-time 2 "http://127.0.0.1:${GATEWAY_PORT}/" >/dev/null 2>&1; then
+    echo "[cwmcp] gateway already listening on :${GATEWAY_PORT}, reusing"
+else
+    echo "[cwmcp] starting supergateway on :${GATEWAY_PORT}"
+    supergateway \
+        --stdio "chrome-devtools-mcp --browserUrl http://127.0.0.1:9222 --no-usage-statistics --no-performance-crux --screenshotFormat jpeg --screenshotMaxWidth 1280" \
+        --outputTransport streamableHttp \
+        --port "${GATEWAY_PORT}" \
+        --host 127.0.0.1 \
+        >/tmp/supergateway.log 2>&1 &
+    echo "[cwmcp] supergateway pid=$!"
+
+    for i in $(seq 1 30); do
+        if curl -sf --max-time 2 "http://127.0.0.1:${GATEWAY_PORT}/" >/dev/null 2>&1; then
+            echo "[cwmcp] gateway ready after ${i}s"
+            break
+        fi
+        sleep 1
+    done
+fi
+
+# --- our server ----------------------------------------------------------
+exec python3 /app/server.py
