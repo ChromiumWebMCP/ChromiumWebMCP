@@ -86,5 +86,20 @@
     "required": [
       "status"
     ]
+  },
+  "datasetSchema": {
+    "title": "Chromium Web MCP Results",
+    "type": "object",
+    "views": {
+      "table": {
+        "title": "Results Table",
+        "type": "table",
+        "fields": [
+          "status",
+          "result",
+          "pageTitle"
+        ]
+      }
+    }
   }
 }
