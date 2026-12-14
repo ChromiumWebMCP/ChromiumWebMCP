@@ -51,21 +51,6 @@
     "title": "Chromium Web MCP Output",
     "type": "object",
     "actorOutputSchemaVersion": 1,
-    "datasetSchema": {
-      "title": "Chromium Web MCP Results",
-      "type": "object",
-      "views": {
-        "table": {
-          "title": "Results Table",
-          "type": "table",
-          "fields": [
-            "status",
-            "result",
-            "pageTitle"
-          ]
-        }
-      }
-    },
     "properties": {
       "status": {
         "title": "Status",
@@ -87,18 +72,38 @@
       "status"
     ]
   },
-  "datasetSchema": {
-    "title": "Chromium Web MCP Results",
-    "type": "object",
-    "views": {
-      "table": {
-        "title": "Results Table",
-        "type": "table",
-        "fields": [
-          "status",
-          "result",
-          "pageTitle"
-        ]
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Chromium Web MCP Results",
+      "fields": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "pageTitle": {
+            "type": "string"
+          }
+        }
+      },
+      "views": {
+        "table": {
+          "title": "Results Table",
+          "transformation": {
+            "fields": [
+              "status",
+              "result",
+              "pageTitle"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
       }
     }
   }
