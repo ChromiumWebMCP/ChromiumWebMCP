@@ -2,6 +2,21 @@
   "title": "Chromium Web MCP Output",
   "type": "object",
   "actorOutputSchemaVersion": 1,
+  "datasetSchema": {
+    "title": "Chromium Web MCP Results",
+    "type": "object",
+    "views": {
+      "table": {
+        "title": "Results Table",
+        "type": "table",
+        "fields": [
+          "status",
+          "result",
+          "pageTitle"
+        ]
+      }
+    }
+  },
   "properties": {
     "status": {
       "title": "Status",
@@ -12,6 +27,11 @@
       "title": "Result",
       "type": "string",
       "template": "code"
+    },
+    "pageTitle": {
+      "title": "Page Title",
+      "type": "string",
+      "template": "textfield"
     }
   },
   "required": [
